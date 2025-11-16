@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+    <ion-item>
+      <ion-label position="stacked">Nombre de usuario</ion-label>
+      <ion-input type="text" [(ngModel)]="credentials.username" name="username" required></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input type="password" [(ngModel)]="credentials.password" name="password" required></ion-input>
+    </ion-item>
+    <ion-button type="submit" expand="block" [disabled]="!loginForm.valid">Iniciar Sesión</ion-button>
+  </form>
+  <p>¿No tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+</ion-content>

@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/products"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEdit ? 'Editar' : 'Nuevo' }} Producto</ion-title>
+    <ion-buttons slot="end" *ngIf="!isView">
+      <ion-button (click)="saveProduct()" [disabled]="!productForm.valid">
+        Guardar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="saveProduct()" #productForm="ngForm">
+    <ion-item>
+      <ion-label position="stacked">Nombre del Producto</ion-label>
+      <ion-input 
+        type="text" 
+        [(ngModel)]="product.name" 
+        name="name" 
+        required
+        [readonly]="isView">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea 
+        [(ngModel)]="product.description" 
+        name="description" 
+        rows="3"
+        [readonly]="isView">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cantidad/Existencias</ion-label>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="product.quantity" 
+        name="quantity" 
+        required
+        [readonly]="isView">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Precio de Costo</ion-label>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="product.costPrice" 
+        name="costPrice" 
+        required
+        step="0.01"
+        [readonly]="isView">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Precio de Venta</ion-label>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="product.salePrice" 
+        name="salePrice" 
+        required
+        step="0.01"
+        [readonly]="isView">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">URL de la Imagen</ion-label>
+      <ion-input 
+        type="text" 
+        [(ngModel)]="product.imageUrl" 
+        name="imageUrl"
+        [readonly]="isView">
+      </ion-input>
+    </ion-item>
+
+    <div *ngIf="product.imageUrl" class="ion-text-center ion-padding">
+      <img [src]="product.imageUrl" [alt]="product.name" style="max-width: 200px; border-radius: 8px;">
+    </div>
+
+    <ion-button 
+      *ngIf="!isView"
+      type="submit" 
+      expand="block" 
+      [disabled]="!productForm.valid"
+      class="ion-margin-top">
+      {{ isEdit ? 'Actualizar' : 'Guardar' }} Producto
+    </ion-button>
+
+    <ion-button 
+      *ngIf="isView && isEdit"
+      expand="block" 
+      color="primary"
+      (click)="editProduct()"
+      class="ion-margin-top">
+      Editar Producto
+    </ion-button>
+  </form>
+</ion-content>
